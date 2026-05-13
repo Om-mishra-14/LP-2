@@ -1,0 +1,16 @@
+def process(text, shift):
+    return "".join(chr((ord(char) + shift) % 1114112) for char in text)
+
+def encrypt(public_key, message):
+    return process(message, public_key)
+
+def decrypt(private_key, encrypted_text):
+    return process(encrypted_text, -private_key)
+
+if __name__ == "__main__":
+    plain_text = "Hello, World!"
+    pub_key, priv_key = 5, 5
+    enc = encrypt(pub_key, plain_text)
+    print(f"Plain Text : {plain_text}")
+    print(f"Encrypted Text : {enc}")
+    print(f"Decrypted Text : {decrypt(priv_key, enc)}")

@@ -1,0 +1,22 @@
+import base64
+
+def xor_logic(key, data):
+    key_bytes = key.encode()
+    data_bytes = data if isinstance(data, bytes) else data.encode()
+    return bytes([data_bytes[i] ^ key_bytes[i % len(key_bytes)] for i in range(len(data_bytes))])
+
+def encrypt(key, message):
+    text_encrypted = xor_logic(key, message)
+    return base64.b64encode(text_encrypted).decode()
+
+def decrypt(key, message):
+    bytes_to_decrypt = base64.b64decode(message)
+    text_decrypted = xor_logic(key, bytes_to_decrypt)
+    return text_decrypted.decode()
+
+if __name__ == "__main__":
+    key, text = "squirrel12345678", "Hello, World!"
+    enc = encrypt(key, text)
+    print(f"Plain Text : {text}")
+    print(f"Encrypted Text : {enc}")
+    print(f"Decrypted Text : {decrypt(key, enc)}")

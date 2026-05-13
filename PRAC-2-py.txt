@@ -1,0 +1,19 @@
+import math
+
+key = "HACK"
+
+def encrypt(message):
+    cols = len(key)
+    rows = math.ceil(len(message) / cols)
+    matrix = [list(message[i:i+cols].ljust(cols, '_')) for i in range(0, len(message), cols)]
+    order = sorted(range(len(key)), key=lambda k: key[k])
+    
+    cipher = ""
+    for col_index in order:
+        for row in range(rows):
+            cipher += matrix[row][col_index]
+    return cipher
+
+plain_text = "Hello World"
+print(f"Plain Text : {plain_text}")
+print(f"Cipher text: {encrypt(plain_text)}")

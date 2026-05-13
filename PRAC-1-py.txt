@@ -1,0 +1,15 @@
+str_val = "Hello World"
+
+and_res = ""
+or_res = ""
+xor_res = ""
+
+for ch in str_val:
+    char_code = ord(ch)
+    and_res += chr(char_code & 127)
+    or_res  += chr(char_code | 127)
+    xor_res += chr(char_code ^ 127)
+
+print(f"AND with 127: {and_res}")
+print(f"OR with 127: {or_res}")
+print(f"XOR with 127: {xor_res}")
