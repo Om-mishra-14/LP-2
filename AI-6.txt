@@ -1,0 +1,90 @@
+def employee_expert_system():
+
+    print("=== Employee Performance Evaluation System ===")
+
+    print("Rate the employee on a scale of 1 to 5:")
+    print("1 = Poor, 2 = Fair, 3 = Good, 4 = Very Good, 5 = Excellent\n")
+
+    # Input ratings
+    punctuality = int(input("Punctuality: "))
+    teamwork = int(input("Teamwork: "))
+    productivity = int(input("Productivity: "))
+    communication = int(input("Communication Skills: "))
+    initiative = int(input("Initiative: "))
+    problem_solving = int(input("Problem Solving: "))
+    attendance = int(input("Attendance: "))
+
+    # Store in dictionary
+    scores = {
+        "Punctuality": punctuality,
+        "Teamwork": teamwork,
+        "Productivity": productivity,
+        "Communication": communication,
+        "Initiative": initiative,
+        "Problem Solving": problem_solving,
+        "Attendance": attendance
+    }
+
+    # Calculate total and average
+    total_score = sum(scores.values())
+    average_score = total_score / len(scores)
+
+    print("\n=== Evaluation Result ===")
+    print(f"Total Score: {total_score}")
+    print(f"Average Score: {average_score:.2f}")
+
+    # Performance category
+    if average_score >= 4.5:
+        category = "Excellent Performer"
+
+    elif average_score >= 3.5:
+        category = "Very Good Performer"
+
+    elif average_score >= 2.5:
+        category = "Good Performer"
+
+    elif average_score >= 1.5:
+        category = "Average Performer"
+
+    else:
+        category = "Poor Performer"
+
+    print(f"Performance Category: {category}")
+
+    # Expert System Logic
+    print("\n=== Expert Feedback ===")
+
+    if productivity < 3:
+        print("- Improve productivity and task completion rate.")
+
+    if teamwork < 3:
+        print("- Needs better collaboration with team members.")
+
+    if communication < 3:
+        print("- Work on communication skills.")
+
+    if initiative < 3:
+        print("- Should take more initiative and responsibility.")
+
+    if problem_solving < 3:
+        print("- Improve problem-solving abilities.")
+
+    if punctuality < 3:
+        print("- Needs improvement in punctuality.")
+
+    if attendance < 3:
+        print("- Attendance needs to be more consistent.")
+
+    # Strengths
+    print("\n=== Strengths ===")
+
+    for key, value in scores.items():
+
+        if value >= 4:
+            print(f"- Strong in {key}")
+
+    print("\nThank you for using the system!")
+
+
+if __name__ == "__main__":
+    employee_expert_system()

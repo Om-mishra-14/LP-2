@@ -1,0 +1,87 @@
+class NQueens:
+
+    def __init__(self):
+        self.board = []
+        self.n = 0
+        self.solutions = []
+
+    def solve_n_queens(self, n):
+
+        self.n = n
+        self.board = [0] * n
+        self.solutions = []
+
+        self.solve_util(0)
+
+        return self.solutions
+
+    def solve_util(self, col):
+
+        if col == self.n:
+
+            solution = []
+
+            for i in range(self.n):
+
+                row_str = ""
+
+                for j in range(self.n):
+
+                    if self.board[i] == j:
+                        row_str += "Q "
+                    else:
+                        row_str += "_ "
+
+                solution.append(row_str)
+
+            self.solutions.append(solution)
+
+            return
+
+        for row in range(self.n):
+
+            if self.is_safe(row, col):
+
+                self.board[col] = row
+
+                self.solve_util(col + 1)
+
+    def is_safe(self, row, col):
+
+        for i in range(col):
+
+            if self.board[i] == row or abs(self.board[i] - row) == col - i:
+                return False
+
+        return True
+
+
+# Driver Code
+if __name__ == "__main__":
+
+    try:
+
+        n = int(input("Enter the value of n: "))
+
+        if n <= 0:
+            print("Please enter a positive integer.")
+
+        else:
+
+            solver = NQueens()
+
+            solutions = solver.solve_n_queens(n)
+
+            print(f"\nNumber of solutions for {n}-Queens problem: {len(solutions)}\n")
+
+            for sol in solutions:
+
+                print("Solution:")
+
+                for row in sol:
+                    print(row)
+
+                print()
+
+    except ValueError:
+        print("Invalid input! Please enter an integer.")

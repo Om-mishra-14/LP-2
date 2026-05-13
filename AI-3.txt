@@ -1,0 +1,111 @@
+﻿Assignment 3
+#Selection Sort
+Program:
+a=[]
+n=int(input("enter the total number elements:"))
+for i in range(n):
+    a.append(int(input("enter the value %i:"%(i+1))))
+print("Unsorted Array:")
+for i in range(len(a)):
+    print(a[i],end=" ")
+for i in range(len(a)):
+    min_ind=i
+    for j in range(i+1,len(a)):
+        if(a[min_ind]>a[j]):
+            min_ind=j
+    a[i],a[min_ind]=a[min_ind],a[i]
+print("\n Sorted Array:")
+for i in range(len(a)):
+    print(a[i],end=" ")    
+
+Output
+enter the total number elements:5
+enter the value 1:54
+enter the value 2:21
+enter the value 3:34
+enter the value 4:5
+enter the value 5:16
+Unsorted Array:
+54 21 34 5 16 
+Sorted Array:
+5 16 21 34 54 
+#Prim's Minimal Spanning Tree
+Program:
+graph=[]
+n=int(input("enter the total number of nodes:"))
+for i in range(n):
+    a=[]
+    for j in range(n):
+        a.append(int(input("enter value of %i to %i"%(i+1,j+1))))
+    graph.append(a)
+for i in range(n):
+    for j in range(n):
+        print("distance from %i to %i"%(i+1,j+1),graph[i][j])
+    print()
+def prims_algorithm(graph):
+    N = len(graph)
+    inf = float('inf')
+    selected_node = [0]*N
+    no_edge = 0
+    selected_node[0] = True
+    print("Edge  :  Weight")
+    while(no_edge < N - 1):
+        minimum = inf
+        x = 0
+        y = 0
+        for i in range(N):
+            if selected_node[i]:
+                for j in range(N):
+                    if ((not selected_node[j]) and graph[i][j]):
+                        if minimum > graph[i][j]:
+                            minimum = graph[i][j]
+                            x = i
+                            y = j
+        print(str(x+1) + " - " + str(y+1) + " :  " + str(graph[x][y]))
+        selected_node[y] = True
+        no_edge += 1
+prims_algorithm(graph)
+output:
+enter the total number of nodes:4
+enter value of 1 to 10
+enter value of 1 to 23
+enter value of 1 to 34
+enter value of 1 to 40
+enter value of 2 to 13
+enter value of 2 to 20
+enter value of 2 to 32
+enter value of 2 to 47
+enter value of 3 to 14
+enter value of 3 to 22
+enter value of 3 to 30
+enter value of 3 to 45
+enter value of 4 to 10
+enter value of 4 to 27
+enter value of 4 to 35
+enter value of 4 to 40
+
+distance from 1 to 1 0
+distance from 1 to 2 3
+distance from 1 to 3 4
+distance from 1 to 4 0
+
+distance from 2 to 1 3
+distance from 2 to 2 0
+distance from 2 to 3 2
+distance from 2 to 4 7
+
+distance from 3 to 1 4
+distance from 3 to 2 2
+distance from 3 to 3 0
+distance from 3 to 4 5
+
+distance from 4 to 1 0
+distance from 4 to 2 7
+distance from 4 to 3 5
+distance from 4 to 4 0
+
+Edge  :  Weight
+1 - 2 :  3
+2 - 3 :  2
+3 - 4 :  5
+

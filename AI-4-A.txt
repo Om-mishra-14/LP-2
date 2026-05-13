@@ -1,0 +1,102 @@
+class NQueens:
+
+    def __init__(self):
+        self.board = []
+        self.solutions = 0
+        self.all_solutions = []
+
+    def total_n_queens(self, n):
+
+        self.board = [[0] * n for _ in range(n)]
+        self.solutions = 0
+        self.all_solutions = []
+
+        self.solve_n_queens(0, n)
+
+        return self.all_solutions
+
+    def is_safe(self, row, col, n):
+
+        for i in range(col):
+            if self.board[row][i] == 1:
+                return False
+
+        i, j = row, col
+
+        while i >= 0 and j >= 0:
+            if self.board[i][j] == 1:
+                return False
+            i -= 1
+            j -= 1
+
+        i, j = row, col
+
+        while i < n and j >= 0:
+            if self.board[i][j] == 1:
+                return False
+            i += 1
+            j -= 1
+
+        return True
+
+    def solve_n_queens(self, col, n):
+
+        if col == n:
+            self.solutions += 1
+            self.add_solution(n)
+            return
+
+        for row in range(n):
+
+            if self.is_safe(row, col, n):
+
+                self.board[row][col] = 1
+
+                self.solve_n_queens(col + 1, n)
+
+                self.board[row][col] = 0
+
+    def add_solution(self, n):
+
+        solution = []
+
+        for row in range(n):
+
+            row_str = ""
+
+            for col in range(n):
+                row_str += "Q " if self.board[row][col] == 1 else "_ "
+
+            solution.append(row_str)
+
+        self.all_solutions.append(solution)
+
+
+if __name__ == "__main__":
+
+    try:
+
+        n = int(input("Enter the value of n: "))
+
+        if n <= 0:
+            print("Please enter a positive integer.")
+
+        else:
+
+            solver = NQueens()
+
+            solutions = solver.total_n_queens(n)
+
+            print(f"\nNumber of solutions for {n}-Queens problem: {len(solutions)}\n")
+
+            for sol in solutions:
+
+                print("Solution:")
+
+                for row in sol:
+                    print(row)
+
+                print()
+
+    except ValueError:
+        print("Invalid input! Please enter an integer.")
